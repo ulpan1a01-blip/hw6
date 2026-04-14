@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-green-200 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white p-10 rounded-2xl shadow-sm w-full max-w-lg">
+        <h1 class="text-3xl font-bold mb-8 text-gray-900">Contact Us</h1>
+        <form id="contactForm" class="space-y-5">
+            <div class="flex flex-col md:flex-row gap-5">
+                <div class="flex-1">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                    <input type="text" id="firstName" class="w-full border border-gray-400 p-3 rounded-lg focus:ring-2 focus:ring-green-600 outline-none transition" required>
+                </div>
+                <div class="flex-1">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                    <input type="text" id="lastName" class="w-full border border-gray-400 p-3 rounded-lg focus:ring-2 focus:ring-green-600 outline-none transition" required>
+                </div>
+            </div>
+             
+            <div class="flex-col">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                <input type="text" id="userEmail" class="w-full border border-gray-400 p-3 rounded-lg focus:ring-2 focus:ring-green-600 outline-none transition" required>
+            </div>
+
+            <div class="flex-col">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Message *</label>
+                <input type="text" id="userEmail" class="w-full h-5 border-gray-400 p-3 rounded-lg focus:ring-2 focus:ring-green-600 outline-none transition" required>
+            </div>
+
+            <div class="flex items-center gap-3 py-2">
+                <input type="checkbox" id="consent" class="w-5 h-5 accent-green-800" required>
+                <label for="consent" class="text-sm text-gray-600">I consent to being contacted by the team *</label>
+            </div>
+
+            <button type="submit" class="w-full bg-[#0c7d69] text-white py-4 rounded-lg font-bold hover:bg-[#085a4c] transition shadow-md">
+                Submit
+            </button>
+        </form>
+        
+    </div>
+    <script>
+        const myForm = document.getElementById('contactForm');
+
+        myForm.addEventListener('submit', function(e) {
+
+            e.preventDefault();
+
+            
+            const userFirstName = document.getElementById('firstName').value;
+            const userEmail = document.getElementById('email').value;
+
+            
+            alert("Готово! " + userFirstName + ", мы получили ваше письмо и ответим на " + userEmail);
+
+            
+            myForm.reset();
+        });
+    </script>
+</body>
+</html>
